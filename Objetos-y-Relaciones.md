@@ -349,8 +349,6 @@ NationalShipping EnvioNacional
 
 ```
 
-## ExpenseCategory
-
 ## Expenses
 
 ```mermaid
