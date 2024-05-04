@@ -105,7 +105,6 @@ permissions string[]
 erDiagram
 
 User o|--|| Image : contains
-User o|--|| Role : contains
 
 User {
 name string
@@ -215,6 +214,54 @@ deleterId string
 
 ```
 
+## Banks
+
+```mermaid
+
+erDiagram
+
+Bank {
+id string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+name string
+identificationDocument string
+phone string
+accountNumber number
+accountHolder string
+}
+
+```
+
+## Payments
+
+```mermaid
+
+erDiagram
+
+Payment ||--|| Bank : contains
+
+Payment {
+id string
+saleId string
+amount number
+date number
+homeBank string
+receivingBank Bank
+referenceNumber number
+capture Image
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+}
+
+```
+
 ## Sales
 
 ```mermaid
@@ -224,7 +271,6 @@ erDiagram
 Sale o|--|{ ProductCart : contains
 Sale o|--|| SaleType : containsEnum
 Sale o|--|| PaymentMethod : containsEnum
-Sale o|--|| ContactMedium : containsEnum
 Sale o|--|{ Payment : contains
 Payment o|--|| Bank : contains
 Payment o|--|| Image : contains
@@ -245,9 +291,9 @@ date number
 customerId string
 paymentMethod PaymentMethod
 totalPrice number
-payments Payment[]
+paymentIds string[]
 userId string
-contactMedium ContactMedium
+customerAcquisitionId string
 }
 
 ProductCart {
@@ -270,45 +316,6 @@ WireTranfer TransferenciaBancaria
 Card Tarjeta
 Other Otro
 MobilePayment PagoMovil
-}
-
-Payment {
-id string
-saleId string
-amount number
-date number
-homeBank string
-receivingBank Bank
-referenceNumber number
-capture Image
-createdAt number
-modifiedAt number
-isDeleted boolean
-deleterId string
-deletedAt number
-}
-
-Bank {
-id string
-createdAt number
-modifiedAt number
-isDeleted boolean
-deleterId string
-deletedAt number
-name string
-identificationDocument string
-phone string
-accountNumber number
-accountHolder string
-}
-
-ContactMedium {
-Instagram Instagram
-Facebook Facebook
-MercadoLibre MercadoLibre
-Website SitioWeb
-ContactSeller ContactoVendedor
-Other Otro
 }
 
 ```
