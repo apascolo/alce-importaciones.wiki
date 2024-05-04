@@ -243,9 +243,9 @@ deleterId string
 deletedAt number
 name string
 identificationDocument string
-phone
-accountNumber
-accountHolder
+phone string
+accountNumber number
+accountHolder string
 }
 
 ```
