@@ -4,7 +4,7 @@
 
 erDiagram
 
-Product o|--|| Brand : contains
+Product o|--|{ Image : contains
 
 Product {
 name string
@@ -34,8 +34,6 @@ deletedAt number
 deleterId string
 lastPurchaseDate number
 }
-
-
 
 Image {
 originalName string
