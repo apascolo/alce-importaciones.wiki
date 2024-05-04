@@ -49,7 +49,7 @@ type string
 
 ## Brand
 
-```marmaid
+```mermaid
 
 erDiagram
 
@@ -65,7 +65,7 @@ modifiedAt number
 
 ## Category
 
-```marmaid
+```mermaid
 
 erDiagram
 
