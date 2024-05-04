@@ -141,6 +141,7 @@ erDiagram
 
 Customer ||--o{ Sale : places
 Sale ||--|{ ProductCart : contains
+Sale ||--|{ Payment : contains
 
 Customer {
 name string
