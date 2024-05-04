@@ -27,3 +27,11 @@ Entre otras cosas, las funcionalidades más destacadas de esta aplicación será
 
 Estas son algunas de las funcionalidades, entre las funcionalidades básicas de una aplicación de inventario, compra y facturación. La idea es expandir las funcionalidades de `treinta.co`.
 
+## Tecnologías a utilizar
+
+Este proyecto se realizará en Angular como framework para el frontend y NodeJS para el backend. Además, se utilizarán los servicios de hosting, storage, firestore, authentication y functions que ofrece Google mediante su stack de Firebase. Por otro lado, se utilizará TailwindCSS, Angular Materrial y otras librerías necesarias para las funcionalidades necesarias.
+
+## Tiempo de desarrollo
+
+El tiempo de desarrollo de esta aplicación es indeterminado, se esperaría terminar en un lapso de 3 ó 4 meses, pero debido a que no puedo dedicar el 100% del tiempo a este proyecto, y que solo la desarrollará una sola persona, el tiempo se podría extender.
+
