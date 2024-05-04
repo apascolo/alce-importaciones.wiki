@@ -69,15 +69,24 @@ modifiedAt number
 
 erDiagram
 
+Category ||--|| CategoryType : containsEnum
+
 Category {
 name string
 id string
 objectID string
 isHide boolean
 categoryId string
+type CategoryType
 createdAt number
 modifiedAt number
 }
+
+CategoryType {
+Product Producto
+Expense Gasto
+}
+
 
 ```
 
@@ -336,6 +345,28 @@ SaleType {
 Delivery Delivery
 Store Tienda
 NationalShipping EnvioNacional
+}
+
+```
+
+## ExpenseCategory
+
+## Expenses
+
+```mermaid
+
+erDiagram
+
+Expense {
+id string
+objectID string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+isPayed boolean
+categoryId string
 }
 
 ```
