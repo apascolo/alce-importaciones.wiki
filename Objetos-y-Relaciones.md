@@ -34,6 +34,7 @@ isFeatured boolean
 isDeleted boolean
 deletedAt number
 deleterId string
+lastPurchaseDate number
 }
 
 Brand {
