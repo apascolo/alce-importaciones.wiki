@@ -139,6 +139,9 @@ modifiedAt number
 
 erDiagram
 
+Customer ||--o{ Sale : places
+Sale ||--|{ ProductCart : contains
+
 Customer {
 name string
 lastName string
@@ -156,6 +159,43 @@ email string
 address string
 createdAt number
 modifiedAt number
+}
+
+```
+
+## Sales
+
+```mermaid
+
+erDiagram
+
+Sale o|--|| ProductCart : contains
+Sale o|--|| SaleType : contains
+
+Sale {
+products ProductCart[]
+id string
+objectID string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+isPayed boolean
+type SaleType
+}
+
+ProductCart {
+productId string
+quantity number
+price number
+name string
+image string
+}
+
+SaleType {
+Cash Contado
+Credit Crédito
 }
 
 ```
