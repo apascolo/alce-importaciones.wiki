@@ -160,6 +160,25 @@ email string
 address string
 createdAt number
 modifiedAt number
+customerAcquisitionId string
+}
+
+```
+
+## Customer Acquisition 
+
+```mermaid
+
+erDiagram
+
+CustomerAcquisition {
+id string
+name string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deletedAt number
+deleterId string
 }
 
 ```
@@ -251,5 +270,13 @@ accountNumber number
 accountHolder string
 }
 
+ContactMedium {
+Instagram Instagram
+Facebook Facebook
+MercadoLibre MercadoLibre
+Website SitioWeb
+ContactSeller ContactoVendedor
+Other Otro
+}
 
 ```
