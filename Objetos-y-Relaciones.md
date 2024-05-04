@@ -105,3 +105,57 @@ permissions string[]
 }
 
 ```
+
+## Suppliers
+
+```mermaid
+
+erDiagram
+
+Supplier {
+name string
+lastName string
+businessName string
+documentType string
+documentNumber string
+id string
+objectID string
+isDeleted boolean
+deletedAt number
+deleterId string
+notes string
+phone string
+email string
+address string
+createdAt number
+modifiedAt number
+}
+
+```
+
+## Customers
+
+```mermaid
+
+erDiagram
+
+Customer {
+name string
+lastName string
+businessName string
+documentType string
+documentNumber string
+id string
+objectID string
+isDeleted boolean
+deletedAt number
+deleterId string
+notes string
+phone string
+email string
+address string
+createdAt number
+modifiedAt number
+}
+
+```
