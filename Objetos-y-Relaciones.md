@@ -23,6 +23,7 @@ retailPrice number
 retailOfferPrice number
 wholesalePrice number
 wholesaleOfferPrice number
+cost number
 sku string
 stock number
 color string
@@ -88,10 +89,14 @@ isDisabled boolean
 sales number
 avatar Image
 notes string
+isDeleted boolean
+deletedAt number
+deleterId string
 }
 
 Role {
 id string
+name string
 objectID string
 createdAt number
 modifiedAt number
