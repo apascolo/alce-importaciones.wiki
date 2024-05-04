@@ -105,6 +105,9 @@ permissions string[]
 erDiagram
 
 User o|--|| Image : contains
+User ||--o{ Sale : places
+Sale ||--|{ ProductCart : contains
+Sale ||--|{ Payment : contains
 
 User {
 name string
@@ -164,6 +167,24 @@ modifiedAt number
 
 ```
 
+## Customer Acquisition 
+
+```mermaid
+
+erDiagram
+
+CustomerAcquisition {
+id string
+name string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deletedAt number
+deleterId string
+}
+
+```
+
 ## Customers
 
 ```mermaid
@@ -192,24 +213,6 @@ address string
 createdAt number
 modifiedAt number
 customerAcquisitionId string
-}
-
-```
-
-## Customer Acquisition 
-
-```mermaid
-
-erDiagram
-
-CustomerAcquisition {
-id string
-name string
-createdAt number
-modifiedAt number
-isDeleted boolean
-deletedAt number
-deleterId string
 }
 
 ```
@@ -271,9 +274,6 @@ erDiagram
 Sale o|--|{ ProductCart : contains
 Sale o|--|| SaleType : containsEnum
 Sale o|--|| PaymentMethod : containsEnum
-Sale o|--|{ Payment : contains
-Payment o|--|| Bank : contains
-Payment o|--|| Image : contains
 
 Sale {
 products ProductCart[]
