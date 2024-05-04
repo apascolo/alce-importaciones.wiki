@@ -5,8 +5,6 @@
 erDiagram
 
 Product o|--|| Brand : contains
-Product o|--|| Category : contains
-Product o|--|{ Image : contains
 
 Product {
 name string
@@ -37,6 +35,26 @@ deleterId string
 lastPurchaseDate number
 }
 
+
+
+Image {
+originalName string
+name string
+fullResolution string
+thumb_480 string
+thumb_640 string
+thumb_1200 string
+type string
+}
+
+```
+
+## Brand
+
+```marmaid
+
+erDiagram
+
 Brand {
 name string
 id string
@@ -44,6 +62,14 @@ objectID string
 createdAt number
 modifiedAt number
 }
+
+```
+
+## Category
+
+```marmaid
+
+erDiagram
 
 Category {
 name string
@@ -55,16 +81,6 @@ createdAt number
 modifiedAt number
 }
 
-Image {
-originalName string
-name string
-fullResolution string
-thumb_480 string
-thumb_640 string
-thumb_1200 string
-type string
-}
-    
 ```
 
 ## Users
