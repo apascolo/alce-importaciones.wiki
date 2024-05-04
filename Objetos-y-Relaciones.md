@@ -235,6 +235,7 @@ identificationDocument string
 phone string
 accountNumber number
 accountHolder string
+email string
 }
 
 ```
