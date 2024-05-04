@@ -246,6 +246,7 @@ accountHolder string
 erDiagram
 
 Payment ||--|| Bank : contains
+Payment o|--|| PaymentMethod : containsEnum
 
 Payment {
 id string
@@ -256,11 +257,21 @@ homeBank string
 receivingBank Bank
 referenceNumber number
 capture Image
+paymentMethod PaymentMethod
 createdAt number
 modifiedAt number
 isDeleted boolean
 deleterId string
 deletedAt number
+}
+
+PaymentMethod {
+Cash Efectivo
+Zelle Zelle
+WireTranfer TransferenciaBancaria
+Card Tarjeta
+Other Otro
+MobilePayment PagoMovil
 }
 
 ```
@@ -273,7 +284,6 @@ erDiagram
 
 Sale o|--|{ ProductCart : contains
 Sale o|--|| SaleType : containsEnum
-Sale o|--|| PaymentMethod : containsEnum
 
 Sale {
 products ProductCart[]
@@ -289,7 +299,6 @@ isPayed boolean
 type SaleType
 date number
 customerId string
-paymentMethod PaymentMethod
 totalPrice number
 paymentIds string[]
 userId string
@@ -307,15 +316,6 @@ image string
 SaleType {
 Cash Contado
 Credit Credito
-}
-
-PaymentMethod {
-Cash Efectivo
-Zelle Zelle
-WireTranfer TransferenciaBancaria
-Card Tarjeta
-Other Otro
-MobilePayment PagoMovil
 }
 
 ```
