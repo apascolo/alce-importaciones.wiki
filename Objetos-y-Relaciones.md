@@ -282,13 +282,14 @@ MobilePayment PagoMovil
 
 ## Sales
 
-Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber`.
+Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCapture`
 
 ```mermaid
 
 erDiagram
 
 Sale o|--|{ ProductCart : contains
+Sale o|--o{ Image : contains
 Sale o|--|| SaleType : containsEnum
 Sale o|--|| MethodOfDelivery : containsEnum
 
@@ -313,6 +314,7 @@ customerAcquisitionId string
 methodOfDelivery MethodOfDelivery
 deliveryAddress string
 guideNumber string
+shippingCapture Image
 deliveryPrice number
 notes string
 }
