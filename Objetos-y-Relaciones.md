@@ -242,6 +242,8 @@ email string
 
 ## Payments
 
+Si el método de pago es `transfererncia` o `pago móvil` entonces se habilita un campo para `referenceNumber`
+
 ```mermaid
 
 erDiagram
@@ -256,9 +258,10 @@ amount number
 date number
 homeBank string
 receivingBank Bank
-referenceNumber number
+referenceNumber string
 capture Image
 paymentMethod PaymentMethod
+notes string
 createdAt number
 modifiedAt number
 isDeleted boolean
@@ -279,7 +282,7 @@ MobilePayment PagoMovil
 
 ## Sales
 
-Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery`. Si es `envío nacional` se habilita un campo para el `guideNumber`.
+Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber`.
 
 ```mermaid
 
@@ -287,6 +290,7 @@ erDiagram
 
 Sale o|--|{ ProductCart : contains
 Sale o|--|| SaleType : containsEnum
+Sale o|--|| MethodOfDelivery : containsEnum
 
 Sale {
 products ProductCart[]
@@ -309,6 +313,8 @@ customerAcquisitionId string
 methodOfDelivery MethodOfDelivery
 deliveryAddress string
 guideNumber string
+deliveryPrice number
+notes string
 }
 
 ProductCart {
