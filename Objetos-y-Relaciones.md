@@ -81,6 +81,23 @@ modifiedAt number
 
 ```
 
+## Roles
+
+```mermaid
+
+erDiagram
+
+Role {
+id string
+name string
+objectID string
+createdAt number
+modifiedAt number
+permissions string[]
+}
+
+```
+
 ## Users
 
 ```mermaid
@@ -109,13 +126,14 @@ deletedAt number
 deleterId string
 }
 
-Role {
-id string
+Image {
+originalName string
 name string
-objectID string
-createdAt number
-modifiedAt number
-permissions string[]
+fullResolution string
+thumb_480 string
+thumb_640 string
+thumb_1200 string
+type string
 }
 
 ```
