@@ -173,6 +173,7 @@ erDiagram
 Sale o|--|{ ProductCart : contains
 Sale o|--|| SaleType : containsEnum
 Sale o|--|| PaymentMethod : containsEnum
+Sale o|--|| ContactMedium : containsEnum
 Sale o|--|{ Payment : contains
 Payment o|--|| Bank : contains
 Payment o|--|| Image : contains
@@ -195,6 +196,7 @@ paymentMethod PaymentMethod
 totalPrice number
 payments Payment[]
 userId string
+contactMedium ContactMedium
 }
 
 ProductCart {
@@ -248,5 +250,6 @@ phone string
 accountNumber number
 accountHolder string
 }
+
 
 ```
