@@ -6,7 +6,7 @@ erDiagram
 
 Product o|--|| Brand : contains
 Product o|--|| Category : contains
-Product o|--|| Image : contains
+Product o|--|{ Image : contains
 
 Product {
 name string
@@ -169,11 +169,16 @@ modifiedAt number
 
 erDiagram
 
-Sale o|--|| ProductCart : contains
-Sale o|--|| SaleType : contains
+Sale o|--|{ ProductCart : contains
+Sale o|--|| SaleType : containsEnum
+Sale o|--|| PaymentMethod : containsEnum
+Sale o|--|{ Payment : contains
+Payment o|--|| Bank : contains
+Payment o|--|| Image : contains
 
 Sale {
 products ProductCart[]
+productIds string[]
 id string
 objectID string
 createdAt number
@@ -183,6 +188,12 @@ deleterId string
 deletedAt number
 isPayed boolean
 type SaleType
+date number
+customerId string
+paymentMethod PaymentMethod
+totalPrice number
+payments Payment[]
+userId string
 }
 
 ProductCart {
@@ -195,7 +206,46 @@ image string
 
 SaleType {
 Cash Contado
-Credit Crédito
+Credit Credito
+}
+
+PaymentMethod {
+Cash Efectivo
+Zelle Zelle
+WireTranfer TransferenciaBancaria
+Card Tarjeta
+Other Otro
+MobilePayment PagoMovil
+}
+
+Payment {
+id string
+saleId string
+amount number
+date number
+homeBank string
+receivingBank Bank
+referenceNumber number
+capture Image
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+}
+
+Bank {
+id string
+createdAt number
+modifiedAt number
+isDeleted boolean
+deleterId string
+deletedAt number
+name string
+identificationDocument string
+phone
+accountNumber
+accountHolder
 }
 
 ```
