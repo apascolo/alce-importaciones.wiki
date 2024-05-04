@@ -289,7 +289,7 @@ Si el método de entrega de la venta es `delivery` entonces se habilita un campo
 erDiagram
 
 Sale o|--|{ ProductCart : contains
-Sale o|--o{ Image : contains
+Sale o|--o| Image : contains
 Sale o|--|| SaleType : containsEnum
 Sale o|--|| MethodOfDelivery : containsEnum
 
