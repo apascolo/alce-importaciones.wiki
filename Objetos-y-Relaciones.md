@@ -279,6 +279,8 @@ MobilePayment PagoMovil
 
 ## Sales
 
+Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery`. Si es `envío nacional` se habilita un campo para el `guideNumber`.
+
 ```mermaid
 
 erDiagram
@@ -304,6 +306,9 @@ totalPrice number
 paymentIds string[]
 userId string
 customerAcquisitionId string
+methodOfDelivery MethodOfDelivery
+deliveryAddress string
+guideNumber string
 }
 
 ProductCart {
@@ -314,9 +319,15 @@ name string
 image string
 }
 
-SaleType {
+MethodOfDelivery {
 Cash Contado
 Credit Credito
+}
+
+SaleType {
+Delivery Delivery
+Store Tienda
+NationalShipping EnvioNacional
 }
 
 ```
