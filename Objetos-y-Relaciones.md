@@ -117,8 +117,8 @@ erDiagram
 
 User o|--|| Image : contains
 User ||--o{ OperationSale : places
-Sale ||--|{ ProductCart : contains
-Sale ||--|{ Payment : contains
+OperationSale ||--|{ ProductCart : contains
+OperationSale ||--|{ Payment : contains
 
 User {
 name string
