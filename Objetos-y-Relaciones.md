@@ -353,12 +353,14 @@ NationalShipping EnvioNacional
 
 ## Expenses
 
+El precio del producto en un gasto de tipo `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
+
 ```mermaid
 
 erDiagram
 
 Expense ||--|| OperationType : containsEnum
-Expense ||--|{ ProductCart : contains
+Expense ||--o{ ProductCart : contains
 
 Expense {
 id string
@@ -375,6 +377,11 @@ dateOfExpense number
 deliveryDate number
 paymentIds string[]
 products ProductCart[]
+productIds string[]
+totalPrice number
+notes string
+supplierId string
+description string
 }
 
 ProductCart {
