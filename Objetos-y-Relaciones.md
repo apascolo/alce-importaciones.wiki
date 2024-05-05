@@ -344,6 +344,7 @@ MethodOfDelivery {
 Delivery Delivery
 Store Tienda
 NationalShipping EnvioNacional
+InternationalShipping EnvioInternacional
 }
 
 ```
