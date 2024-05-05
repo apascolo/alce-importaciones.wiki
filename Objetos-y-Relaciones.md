@@ -371,7 +371,7 @@ InternationalShipping EnvioInternacional
 
 erDiagram
 
-Product o|--|| Image : contains
+Business o|--|| Image : contains
 
 Business {
 name string
