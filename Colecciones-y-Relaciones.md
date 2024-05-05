@@ -310,6 +310,7 @@ isDeleted boolean
 deleterId string
 deletedAt number
 isPayed boolean
+amountPayed number
 type OperationType
 wayToPay WayToPay
 dateOfOperation number
