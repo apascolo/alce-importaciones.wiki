@@ -92,23 +92,6 @@ Expense Gasto
 
 ```
 
-## Roles
-
-```mermaid
-
-erDiagram
-
-Role {
-id string
-name string
-objectID string
-createdAt number
-modifiedAt number
-permissions string[]
-}
-
-```
-
 ## Users
 
 ```mermaid
@@ -116,6 +99,7 @@ permissions string[]
 erDiagram
 
 User o|--|| Image : contains
+User ||--|| Image : containsEnum
 User ||--o{ OperationSale : places
 OperationSale ||--|{ ProductCart : contains
 OperationSale ||--|{ Payment : contains
@@ -128,7 +112,7 @@ id string
 objectID string
 createdAt number
 modifiedAt number
-roleId string
+role Role
 phone string
 isDisabled boolean
 sales number
@@ -147,6 +131,11 @@ thumb_480 string
 thumb_640 string
 thumb_1200 string
 type string
+}
+
+Role {
+Admin Admin
+Seller Vendedor
 }
 
 ```
