@@ -151,33 +151,6 @@ type string
 
 ```
 
-## Suppliers
-
-```mermaid
-
-erDiagram
-
-Supplier {
-name string
-lastName string
-businessName string
-documentType string
-documentNumber string
-id string
-objectID string
-isDeleted boolean
-deletedAt number
-deleterId string
-notes string
-phone string
-email string
-address string
-createdAt number
-modifiedAt number
-}
-
-```
-
 ## Customer Acquisition 
 
 ```mermaid
@@ -196,17 +169,20 @@ deleterId string
 
 ```
 
-## Customers
+## Entities
+
+Si `Entity` es de tipo `Customer` entonces puede realizar una compra a ALCE Importaciones, que aquí se registra como `Sale`.
 
 ```mermaid
 
 erDiagram
 
-Customer ||--o{ Sale : places
+Entity ||--|| EntityType : containsEnum
+Entity ||--o{ Sale : places
 Sale ||--|{ ProductCart : contains
 Sale ||--|{ Payment : contains
 
-Customer {
+Entity{
 name string
 lastName string
 businessName string
@@ -223,7 +199,13 @@ email string
 address string
 createdAt number
 modifiedAt number
+type EntityType
 customerAcquisitionId string
+}
+
+EntityType {
+Customer Cliente
+Supplier Proveedor
 }
 
 ```
