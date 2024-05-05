@@ -292,6 +292,7 @@ erDiagram
 Operation o|--|{ ProductCart : contains
 Operation o|--o| Image : contains
 Operation o|--|| OperationType : containsEnum
+Operation o|--|| WayToPay : containsEnum
 Operation o|--|| MethodOfDelivery : containsEnum
 
 Operation {
@@ -306,6 +307,7 @@ deleterId string
 deletedAt number
 isPayed boolean
 type OperationType
+wayToPay WayToPay
 dateOfOperation number
 deliveryDate number
 entityId string
@@ -335,7 +337,7 @@ Sale Venta
 Expense Gasto
 }
 
-OperationType {
+WayToPay {
 Cash Contado
 Credit Credito
 }
