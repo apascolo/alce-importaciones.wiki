@@ -249,8 +249,7 @@ Entity{
 name string
 lastName string
 businessName string
-documentType string
-documentNumber string
+identificationDocument string
 id string
 objectID string
 isDeleted boolean
@@ -274,6 +273,8 @@ Supplier Proveedor
 ```
 
 ## Operations
+
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación.
 
 ### Operation type `Sale`
 
@@ -350,6 +351,37 @@ Delivery Delivery
 Store Tienda
 NationalShipping EnvioNacional
 InternationalShipping EnvioInternacional
+}
+
+```
+
+## Business
+
+```mermaid
+
+erDiagram
+
+Product o|--|| Image : contains
+
+Business {
+name string
+address string
+phone string
+city string
+email string
+website string
+identificationDocument string
+logo Image
+}
+
+Image {
+originalName string
+name string
+fullResolution string
+thumb_480 string
+thumb_640 string
+thumb_1200 string
+type string
 }
 
 ```
