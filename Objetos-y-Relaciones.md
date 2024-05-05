@@ -65,6 +65,8 @@ modifiedAt number
 
 ## Category
 
+Por defecto debe haber una categoría `Compra de productos` que no se pueda eliminar de la plataforma, debe ser de tipo `Expense`.
+
 ```mermaid
 
 erDiagram
@@ -299,7 +301,7 @@ erDiagram
 
 Sale o|--|{ ProductCart : contains
 Sale o|--o| Image : contains
-Sale o|--|| SaleType : containsEnum
+Sale o|--|| OperationType : containsEnum
 Sale o|--|| MethodOfDelivery : containsEnum
 
 Sale {
@@ -313,7 +315,7 @@ isDeleted boolean
 deleterId string
 deletedAt number
 isPayed boolean
-type SaleType
+type OperationType
 date number
 customerId string
 totalPrice number
@@ -336,12 +338,12 @@ name string
 image string
 }
 
-MethodOfDelivery {
+OperationType {
 Cash Contado
 Credit Credito
 }
 
-SaleType {
+MethodOfDelivery {
 Delivery Delivery
 Store Tienda
 NationalShipping EnvioNacional
@@ -355,6 +357,9 @@ NationalShipping EnvioNacional
 
 erDiagram
 
+Expense ||--|| OperationType : containsEnum
+Expense ||--|{ ProductCart : contains
+
 Expense {
 id string
 objectID string
@@ -365,6 +370,24 @@ deleterId string
 deletedAt number
 isPayed boolean
 categoryId string
+type OperationType
+dateOfExpense number
+deliveryDate number
+paymentIds string[]
+products ProductCart[]
+}
+
+ProductCart {
+productId string
+quantity number
+price number
+name string
+image string
+}
+
+OperationType {
+Cash Contado
+Credit Credito
 }
 
 ```
