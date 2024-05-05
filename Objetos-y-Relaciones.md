@@ -116,7 +116,7 @@ permissions string[]
 erDiagram
 
 User o|--|| Image : contains
-User ||--o{ Sale : places
+User ||--o{ OperationSale : places
 Sale ||--|{ ProductCart : contains
 Sale ||--|{ Payment : contains
 
