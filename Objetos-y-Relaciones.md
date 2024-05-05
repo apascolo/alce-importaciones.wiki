@@ -283,7 +283,9 @@ Si el método de entrega de la venta es `delivery` entonces se habilita un campo
 
 ### Operation type `Expense`
 
-El precio del producto en un gasto de tipo `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
+Para este tipo de operación se habilita el campo de `categoryId`.
+
+El precio del producto en un gasto de categoría `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
 
 ```mermaid
 
@@ -322,6 +324,7 @@ shippingCapture Image
 deliveryPrice number
 notes string
 description string
+categoryId string
 }
 
 ProductCart {
