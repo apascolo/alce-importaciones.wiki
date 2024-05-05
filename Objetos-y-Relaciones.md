@@ -169,47 +169,6 @@ deleterId string
 
 ```
 
-## Entities
-
-Si `Entity` es de tipo `Customer` entonces puede realizar una compra a ALCE Importaciones, que aquí se registra como `Sale`.
-
-```mermaid
-
-erDiagram
-
-Entity ||--|| EntityType : containsEnum
-Entity ||--o{ Sale : places
-Sale ||--|{ ProductCart : contains
-Sale ||--|{ Payment : contains
-
-Entity{
-name string
-lastName string
-businessName string
-documentType string
-documentNumber string
-id string
-objectID string
-isDeleted boolean
-deletedAt number
-deleterId string
-notes string
-phone string
-email string
-address string
-createdAt number
-modifiedAt number
-type EntityType
-customerAcquisitionId string
-}
-
-EntityType {
-Customer Cliente
-Supplier Proveedor
-}
-
-```
-
 ## Banks
 
 ```mermaid
@@ -269,6 +228,47 @@ WireTranfer TransferenciaBancaria
 Card Tarjeta
 Other Otro
 MobilePayment PagoMovil
+}
+
+```
+
+## Entities
+
+Si `Entity` es de tipo `Customer` entonces puede realizar una compra a ALCE Importaciones, que aquí se registra como `Sale`.
+
+```mermaid
+
+erDiagram
+
+Entity ||--|| EntityType : containsEnum
+Entity ||--o{ Sale : places
+Sale ||--|{ ProductCart : contains
+Sale ||--|{ Payment : contains
+
+Entity{
+name string
+lastName string
+businessName string
+documentType string
+documentNumber string
+id string
+objectID string
+isDeleted boolean
+deletedAt number
+deleterId string
+notes string
+phone string
+email string
+address string
+createdAt number
+modifiedAt number
+type EntityType
+customerAcquisitionId string
+}
+
+EntityType {
+Customer Cliente
+Supplier Proveedor
 }
 
 ```
