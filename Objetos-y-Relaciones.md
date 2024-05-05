@@ -273,20 +273,28 @@ Supplier Proveedor
 
 ```
 
-## Sales
+## Operations
+
+### Operation type `Sale`
+
+Para este tipo de operación se habilitan los campos de `customerAcquisitionId`, `deliveryAddress`, `guideNumber`, `shippingCapture`, `deliveryPrice`.
 
 Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCapture`
+
+### Operation type `Expense`
+
+El precio del producto en un gasto de tipo `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
 
 ```mermaid
 
 erDiagram
 
-Sale o|--|{ ProductCart : contains
-Sale o|--o| Image : contains
-Sale o|--|| OperationType : containsEnum
-Sale o|--|| MethodOfDelivery : containsEnum
+Operation o|--|{ ProductCart : contains
+Operation o|--o| Image : contains
+Operation o|--|| OperationType : containsEnum
+Operation o|--|| MethodOfDelivery : containsEnum
 
-Sale {
+Operation {
 products ProductCart[]
 productIds string[]
 id string
@@ -298,8 +306,9 @@ deleterId string
 deletedAt number
 isPayed boolean
 type OperationType
-date number
-customerId string
+dateOfOperation number
+deliveryDate number
+entityId string
 totalPrice number
 paymentIds string[]
 userId string
@@ -310,59 +319,6 @@ guideNumber string
 shippingCapture Image
 deliveryPrice number
 notes string
-}
-
-ProductCart {
-productId string
-quantity number
-price number
-name string
-image string
-}
-
-OperationType {
-Cash Contado
-Credit Credito
-}
-
-MethodOfDelivery {
-Delivery Delivery
-Store Tienda
-NationalShipping EnvioNacional
-}
-
-```
-
-## Expenses
-
-El precio del producto en un gasto de tipo `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
-
-```mermaid
-
-erDiagram
-
-Expense ||--|| OperationType : containsEnum
-Expense ||--o{ ProductCart : contains
-
-Expense {
-id string
-objectID string
-createdAt number
-modifiedAt number
-isDeleted boolean
-deleterId string
-deletedAt number
-isPayed boolean
-categoryId string
-type OperationType
-dateOfExpense number
-deliveryDate number
-paymentIds string[]
-products ProductCart[]
-productIds string[]
-totalPrice number
-notes string
-supplierId string
 description string
 }
 
@@ -375,8 +331,19 @@ image string
 }
 
 OperationType {
+Sale Venta
+Expense Gasto
+}
+
+OperationType {
 Cash Contado
 Credit Credito
+}
+
+MethodOfDelivery {
+Delivery Delivery
+Store Tienda
+NationalShipping EnvioNacional
 }
 
 ```
