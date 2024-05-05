@@ -297,6 +297,7 @@ Operation o|--o| Image : contains
 Operation o|--|| OperationType : containsEnum
 Operation o|--|| WayToPay : containsEnum
 Operation o|--|| MethodOfDelivery : containsEnum
+Operation ||--|| OperationStatus : containsEnum
 
 Operation {
 products ProductCart[]
@@ -326,6 +327,7 @@ deliveryPrice number
 notes string
 description string
 categoryId string
+status OperationStatus
 }
 
 ProductCart {
@@ -349,6 +351,13 @@ type string
 OperationType {
 Sale Venta
 Expense Gasto
+}
+
+OperationStatus {
+Processing Procesando
+Sent Enviado
+Delivered Recibido
+Cancelled Cancelado
 }
 
 WayToPay {
@@ -392,6 +401,35 @@ thumb_480 string
 thumb_640 string
 thumb_1200 string
 type string
+}
+
+```
+
+## Mix
+
+Dentro de la colección `Mix` deben ir dos documentos, uno llamado `Configurations` y otro llamado `Statistics`. Las estadísticas serán para almacenar datos totales de la aplicación y configuraciones, almacenará datos de configuración necesaria.
+
+```mermaid
+
+erDiagram
+
+Configurations {
+baseProfit number
+commissionSale number
+}
+
+Statistics {
+totalProducts number
+totalCategoriesProduct number
+totalcategoriesExpense number
+totalUsers number
+totalCustomers number
+totalSuppliers number
+totalOperationsSaleUnPayed number
+totalOperationsExpenseUnPayed number
+totalBanks number
+totalOperationSaleCancelled number
+totalOperationSaleProcessing number
 }
 
 ```
