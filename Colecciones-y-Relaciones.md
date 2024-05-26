@@ -93,6 +93,8 @@ Expense Gasto
 
 ## Roles
 
+La propiedad `nameLowercase` servirá para validar roles con nombres únicos, dado que firebase es **key sensitive** necesitamos una propiedad standar para validar el nombre del rol.
+
 ```mermaid
 
 erDiagram
