@@ -99,6 +99,7 @@ erDiagram
 
 Rol {
 name string
+nameLowercase string
 id string
 createdAt number
 modifiedAt number
