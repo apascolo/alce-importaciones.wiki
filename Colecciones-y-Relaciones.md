@@ -439,6 +439,7 @@ totalOperationsExpenseUnPayed number
 totalBanks number
 totalOperationSaleCancelled number
 totalOperationSaleProcessing number
+totalRoles number
 }
 
 ```
