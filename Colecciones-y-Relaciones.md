@@ -385,6 +385,8 @@ InternationalShipping EnvioInternacional
 
 ## Business
 
+Esta colección es para almacenar informacion de ALCE Importaciones
+
 ```mermaid
 
 erDiagram
