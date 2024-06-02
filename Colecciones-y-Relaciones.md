@@ -95,6 +95,8 @@ Expense Gasto
 
 La propiedad `nameLowercase` servirá para validar roles con nombres únicos, dado que firebase es **key sensitive** necesitamos una propiedad standar para validar el nombre del rol.
 
+La propiedad `users` se usara para almacenar cuantos usuarios tienen ese rol y asi poder mostrar esa informacion en la lista de roles
+
 ```mermaid
 
 erDiagram
@@ -106,6 +108,7 @@ id string
 createdAt number
 modifiedAt number
 permissions array
+users number
 }
 
 ```
