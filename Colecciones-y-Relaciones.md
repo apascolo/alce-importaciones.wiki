@@ -119,8 +119,6 @@ users number
 
 erDiagram
 
-User o|--|| Image : contains
-User ||--|| Image : containsEnum
 User ||--o{ OperationSale : places
 User o|--|| Rol: contain
 OperationSale ||--|{ ProductCart : contains
@@ -138,21 +136,10 @@ roleId string
 phone string
 isDisabled boolean
 sales number
-avatar Image
 notes string
 isDeleted boolean
 deletedAt number
 deleterId string
-}
-
-Image {
-originalName string
-name string
-fullResolution string
-thumb_480 string
-thumb_640 string
-thumb_1200 string
-type string
 }
 
 Role {
@@ -205,7 +192,7 @@ email string
 
 ## Payments
 
-Si el método de pago es `transfererncia` o `pago móvil` entonces se habilita un campo para `referenceNumber`
+Si el método de pago es `transferencia` o `pago móvil` entonces se habilita un campo para `referenceNumber`
 
 ```mermaid
 
@@ -213,6 +200,7 @@ erDiagram
 
 Payment ||--|| Bank : contains
 Payment o|--|| PaymentMethod : containsEnum
+Payment o|--o| Image : contains
 
 Payment {
 id string
@@ -239,6 +227,16 @@ WireTranfer TransferenciaBancaria
 Card Tarjeta
 Other Otro
 MobilePayment PagoMovil
+}
+
+Image {
+originalName string
+name string
+fullResolution string
+thumb_480 string
+thumb_640 string
+thumb_1200 string
+type string
 }
 
 ```
