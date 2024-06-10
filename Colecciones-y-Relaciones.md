@@ -29,9 +29,6 @@ products Product[]
 sales number
 brandId string
 isFeatured boolean
-isDeleted boolean
-deletedAt number
-deleterId string
 lastPurchaseDate number
 }
 
@@ -120,7 +117,7 @@ users number
 erDiagram
 
 User ||--o{ OperationSale : places
-User o|--|| Rol: contain
+User o|--|| Role: contain
 OperationSale ||--|{ ProductCart : contains
 OperationSale ||--|{ Payment : contains
 
@@ -137,14 +134,6 @@ phone string
 isDisabled boolean
 sales number
 notes string
-isDeleted boolean
-deletedAt number
-deleterId string
-}
-
-Role {
-Admin Admin
-Seller Vendedor
 }
 
 ```
@@ -160,9 +149,6 @@ id string
 name string
 createdAt number
 modifiedAt number
-isDeleted boolean
-deletedAt number
-deleterId string
 }
 
 ```
@@ -177,9 +163,6 @@ Bank {
 id string
 createdAt number
 modifiedAt number
-isDeleted boolean
-deleterId string
-deletedAt number
 name string
 identificationDocument string
 phone string
