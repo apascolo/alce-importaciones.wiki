@@ -1,10 +1,31 @@
+## Stores
+
+```mermaid
+
+erDiagram
+
+Store {
+id string
+createdAt number
+modifiedAt number
+address string
+phone string
+city string
+isDisabled boolean
+}
+
+```
+
 ## Products
+
+EL array de `stock` se utilizara para llevar el registro de datos del producto en cada tienda
 
 ```mermaid
 
 erDiagram
 
 Product o|--|{ Image : contains
+Product o|--|{ Stock : contains
 
 Product {
 name string
@@ -13,23 +34,26 @@ categoryId string
 id string
 objectID string
 slug string
-isDisabled boolean
 createdAt number
 modifiedAt number
 images Image[]
+sku string
+brandId string
+stock Stock[]
+}
+
+Stock {
+storeId string
+stock number
+isFeatured boolean
+lastPurchaseDate number
 retailPrice number
 retailOfferPrice number
 wholesalePrice number
 wholesaleOfferPrice number
 cost number
-sku string
-stock number
-color string
-products Product[]
+isDisabled boolean
 sales number
-brandId string
-isFeatured boolean
-lastPurchaseDate number
 }
 
 Image {
@@ -296,6 +320,7 @@ products ProductCart[]
 productIds string[]
 id string
 objectID string
+storeId string
 createdAt number
 modifiedAt number
 isDeleted boolean
@@ -379,9 +404,6 @@ Business o|--|| Image : contains
 
 Business {
 name string
-address string
-phone string
-city string
 email string
 website string
 identificationDocument string
@@ -426,6 +448,7 @@ totalBanks number
 totalOperationSaleCancelled number
 totalOperationSaleProcessing number
 totalRoles number
+totalStores number
 }
 
 ```
