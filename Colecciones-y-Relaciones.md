@@ -9,6 +9,7 @@ id string
 createdAt number
 modifiedAt number
 address string
+description string
 phone string
 city string
 isDisabled boolean
@@ -39,7 +40,8 @@ modifiedAt number
 images Image[]
 sku string
 brandId string
-stock Stock[]
+stocks Stock[]
+storeIds: string[]
 }
 
 Stock {
