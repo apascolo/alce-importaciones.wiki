@@ -41,7 +41,7 @@ images Image[]
 sku string
 brandId string
 stocks Stock[]
-storeIds: string[]
+storeIds string[]
 }
 
 Stock {
