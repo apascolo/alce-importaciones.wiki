@@ -26,7 +26,7 @@ EL array de `inventory` se utilizara para llevar el registro de datos del produc
 erDiagram
 
 Product o|--|{ Image : contains
-Product o|--|{ Stock : contains
+Product o|--|{ Inventory : contains
 
 Product {
 name string
