@@ -19,7 +19,7 @@ isDisabled boolean
 
 ## Products
 
-EL array de `stock` se utilizara para llevar el registro de datos del producto en cada tienda
+EL array de `inventory` se utilizara para llevar el registro de datos del producto en cada tienda
 
 ```mermaid
 
@@ -40,13 +40,13 @@ modifiedAt number
 images Image[]
 sku string
 brandId string
-stocks Stock[]
+inventories Inventory[]
 storeIds string[]
 videoUrl string
 fileUrl string
 }
 
-Stock {
+Inventory {
 storeId string
 stock number
 isFeatured boolean
