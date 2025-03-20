@@ -44,6 +44,7 @@ inventories Inventory[]
 storeIds string[]
 videoUrl string
 fileUrl string
+unallocatedStock number
 }
 
 Inventory {
