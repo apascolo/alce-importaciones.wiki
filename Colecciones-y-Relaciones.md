@@ -26,7 +26,6 @@ EL array de `inventory` se utilizara para llevar el registro de datos del produc
 erDiagram
 
 Product o|--|{ Image : contains
-Product o|--|{ Inventory : contains
 
 Product {
 name string
@@ -40,25 +39,10 @@ modifiedAt number
 images Image[]
 sku string
 brandId string
-inventories Inventory[]
-storeIds string[]
 videoUrl string
 fileUrl string
 unallocatedStock number
-}
-
-Inventory {
-storeId string
-stock number
-isFeatured boolean
-lastPurchaseDate number
-retailPrice number
-retailOfferPrice number
-wholesalePrice number
-wholesaleOfferPrice number
 cost number
-isDisabled boolean
-sales number
 }
 
 Image {
@@ -71,6 +55,28 @@ thumb_1200 string
 mimeType string
 }
 
+```
+
+## Inventory
+
+Esta coleccion es una union entre `product` y `store` de tal forma que se pueda unir un producto con una tienda en particular y manejar el inventario de un mismo producto en diferentes tiendas.
+
+```
+erDiagram
+
+Inventory {
+storeId string
+productId string
+stock number
+isFeatured boolean
+lastPurchaseDate number
+retailPrice number
+retailOfferPrice number
+wholesalePrice number
+wholesaleOfferPrice number
+isDisabled boolean
+sales number
+}
 ```
 
 ## Brand
