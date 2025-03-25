@@ -26,6 +26,7 @@ EL array de `inventory` se utilizara para llevar el registro de datos del produc
 erDiagram
 
 Product o|--|{ Image : contains
+Product ||--|| File : contains
 
 Product {
 name string
@@ -55,13 +56,21 @@ thumb_1200 string
 mimeType string
 }
 
+File {
+originalName string
+name string
+mimeType string
+url string
+extendName string
+}
+
 ```
 
 ## Inventory
 
 Esta coleccion es una union entre `product` y `store` de tal forma que se pueda unir un producto con una tienda en particular y manejar el inventario de un mismo producto en diferentes tiendas.
 
-```
+```mermaid
 erDiagram
 
 Inventory {
