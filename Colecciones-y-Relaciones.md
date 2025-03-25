@@ -19,7 +19,7 @@ isDisabled boolean
 
 ## Products
 
-EL array de `inventory` se utilizara para llevar el registro de datos del producto en cada tienda
+`unallocatedStock` es el stock disponible para repartir o asignar a cada tienda, este valor se incrementa cada vez que se hace una compra a un proveedor, o cuando se incrementa el stock directamente en el registro del producto. La idea de esta prop es que vaya disminuyendo a medida que se reparta entre las tiendas que poseen el producto.
 
 ```mermaid
 
