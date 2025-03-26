@@ -66,9 +66,9 @@ extendName string
 
 ```
 
-## Inventory
+## Inventories
 
-Esta coleccion es una union entre `product` y `store` de tal forma que se pueda unir un producto con una tienda en particular y manejar el inventario de un mismo producto en diferentes tiendas.
+Esta coleccion es una union entre `product` y `store` de tal forma que se pueda unir un producto con una tienda en particular y manejar el inventario de un mismo producto en diferentes tiendas. Si la aplicacion solo tiene una tienda (siempre se crea una tienda por defecto) entonces todos los productos seran asignados a esa tienda, sino, el producto se crea sin ningun vinculo con tienda hasta que el usuario lo haga directamente.
 
 ```mermaid
 erDiagram
