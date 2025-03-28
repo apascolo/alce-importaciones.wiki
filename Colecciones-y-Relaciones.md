@@ -21,6 +21,8 @@ isDisabled boolean
 
 `unallocatedStock` es el stock disponible para repartir o asignar a cada tienda, este valor se incrementa cada vez que se hace una compra a un proveedor, o cuando se incrementa el stock directamente en el registro del producto. La idea de esta prop es que vaya disminuyendo a medida que se reparta entre las tiendas que poseen el producto.
 
+Lo que se envia en el form del front al backend es un `ImageBase`
+
 ```mermaid
 
 erDiagram
@@ -63,6 +65,8 @@ thumb_1200 string
 }
 
 File {
+id string
+order number
 originalName string
 name string
 mimeType string
