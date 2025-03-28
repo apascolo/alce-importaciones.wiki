@@ -55,7 +55,7 @@ mimeType string
 order number
 }
 
-Image extends ImageBase {
+Image {
 fullResolution string
 thumb_480 string
 thumb_640 string
