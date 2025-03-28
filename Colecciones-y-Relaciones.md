@@ -46,14 +46,19 @@ unallocatedStock number
 cost number
 }
 
-Image {
+ImageBase extends Image {
+id string
 originalName string
 name string
+mimeType string
+order number
+}
+
+Image {
 fullResolution string
 thumb_480 string
 thumb_640 string
 thumb_1200 string
-mimeType string
 }
 
 File {
