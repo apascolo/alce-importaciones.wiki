@@ -25,7 +25,7 @@ isDisabled boolean
 
 erDiagram
 
-Product o|--|{ ImageBase : contains
+Product o|--|{ Image : contains
 Product ||--|| File : contains
 Image ||--|| ImageBase : contains
 
