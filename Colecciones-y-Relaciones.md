@@ -25,8 +25,9 @@ isDisabled boolean
 
 erDiagram
 
-Product o|--|{ Image : contains
+Product o|--|{ ImageBase : contains
 Product ||--|| File : contains
+Image ||--|| ImageBase : contains
 
 Product {
 name string
@@ -46,7 +47,7 @@ unallocatedStock number
 cost number
 }
 
-ImageBase extends Image {
+ImageBase  {
 id string
 originalName string
 name string
@@ -54,7 +55,7 @@ mimeType string
 order number
 }
 
-Image {
+Image extends ImageBase {
 fullResolution string
 thumb_480 string
 thumb_640 string
