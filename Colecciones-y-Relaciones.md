@@ -337,6 +337,7 @@ Para este tipo de operación se habilita el campo de `categoryId`.
 
 El precio del producto en un gasto de categoría `Compra de productos` es el precio unitario que debe colocarse en el campo `cost` del `Product`. El stock de los productos deben incrementarse solo si se marca este gasto como `recibido`, cuando se marca como `recibido` en la UI se setea el campo `deliveryDate`.
 
+
 ```mermaid
 
 erDiagram
@@ -350,7 +351,6 @@ Operation ||--|| OperationStatus : containsEnum
 
 Operation {
 products ProductCart[]
-productIds string[]
 id string
 objectID string
 storeId string
@@ -383,10 +383,11 @@ status OperationStatus
 
 ProductCart {
 productId string
+storeId string
 quantity number
 price number
 name string
-image string
+storeName string
 }
 
 Image {
