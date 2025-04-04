@@ -321,6 +321,30 @@ Supplier Proveedor
 
 ```
 
+## Payment Methods
+
+Métodos de pago que debe poder registrar solo los administradores o quienes tengan permiso de hacerlo. La propiedad `name` se usará para nombrar el método de pago como `pago movil`, `transferencia bancaria`, `zelle`, etc.
+
+```mermaid
+
+erDiagram
+
+PaymentMethod {
+id string
+objectID string
+createdAt number
+modifiedAt number
+bankName string
+bankNumber string
+ownerBank string
+ownerPhone string
+ownerIdentificationDocument string
+name string
+isDisabled boolean
+}
+
+```
+
 ## Operations
 
 Los precios de productos en una operación deben ser modificables en el momento de generar la operación.
