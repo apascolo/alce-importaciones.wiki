@@ -263,7 +263,8 @@ PaymentMethod {
 Cash Efectivo
 Zelle Zelle
 BankTransfer TransferenciaBancaria
-Card Tarjeta
+CreditCard TarjetaCredito
+DebitCard TarjetaDebito
 Other Otro
 MobilePayment PagoMovil
 }
