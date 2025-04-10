@@ -323,13 +323,13 @@ Supplier Proveedor
 
 ## Operations
 
-Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta como de gasto deben estar asociadas a una sola tienda, ya que se factura la operacion por comercio
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entityId` y un `entityName`. 
 
 ### Operation type `Sale`
 
-Para este tipo de operación se habilitan los campos de `customerAcquisitionId`, `deliveryAddress`, `guideNumber`, `shippingCapture`, `deliveryPrice`.
+Para este tipo de operación se habilitan los campos de `customerAcquisitionId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `storeId` y `storeName`.
 
-Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCapture`
+Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCaptureUrl`
 
 ### Operation type `Expense`
 
@@ -343,7 +343,6 @@ El precio del producto en un gasto de categoría `Compra de productos` es el pre
 erDiagram
 
 Operation o|--|{ ProductCart : contains
-Operation o|--o| Image : contains
 Operation o|--|| OperationType : containsEnum
 Operation o|--|| WayToPay : containsEnum
 Operation o|--|| MethodOfDelivery : containsEnum
@@ -373,7 +372,7 @@ customerAcquisitionId string
 methodOfDelivery MethodOfDelivery
 deliveryAddress string
 guideNumber string
-shippingCapture Image
+shippingCaptureUrl string
 deliveryPrice number
 notes string
 description string
@@ -389,16 +388,6 @@ price number
 name string
 isBuyWholesale boolean
 isOfferPrice boolean
-}
-
-Image {
-originalName string
-name string
-fullResolution string
-thumb_480 string
-thumb_640 string
-thumb_1200 string
-type string
 }
 
 OperationType {
