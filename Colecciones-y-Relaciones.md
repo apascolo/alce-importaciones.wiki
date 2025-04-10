@@ -195,13 +195,13 @@ notes string
 
 ```
 
-## Customer Acquisition 
+## Acquisition Method
 
 ```mermaid
 
 erDiagram
 
-CustomerAcquisition {
+AcquisitionMethod {
 id string
 name string
 createdAt number
@@ -303,7 +303,7 @@ address string
 createdAt number
 modifiedAt number
 type EntityType
-customerAcquisitionId string
+acquisitionMethodId string
 }
 
 EntityType {
@@ -321,7 +321,7 @@ El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
 ### Operation type `Sale`
 
-Para este tipo de operación se habilitan los campos de `customerAcquisitionId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `storeId` y `storeName`.
+Para este tipo de operación se habilitan los campos de `acquisitionMethodId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `storeId` y `storeName`.
 
 Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCaptureUrl`
 
@@ -362,7 +362,7 @@ deliveryDate number
 entityId string
 totalPrice number
 userId string
-customerAcquisitionId string
+acquisitionMethodId string
 methodOfDelivery MethodOfDelivery
 deliveryAddress string
 guideNumber string
