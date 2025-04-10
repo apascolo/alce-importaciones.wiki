@@ -409,6 +409,8 @@ Processing Procesando
 Sent Enviado
 Delivered Entregado
 Cancelled Cancelado
+Payed Pagado
+UnPayed NoPagado
 }
 
 WayToPay {
