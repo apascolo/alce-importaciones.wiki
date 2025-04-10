@@ -323,7 +323,9 @@ Supplier Proveedor
 
 ## Operations
 
-Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entityId` y un `entityName`. 
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entityId` y un `entityName` que en el caso de operacion de venta seria un cliente y en el caso de la operacion de gasto, seria un proveedor.
+
+El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
 ### Operation type `Sale`
 
