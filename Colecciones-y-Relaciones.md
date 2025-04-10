@@ -262,7 +262,7 @@ deletedAt number
 PaymentMethod {
 Cash Efectivo
 Zelle Zelle
-WireTranfer TransferenciaBancaria
+BankTransfer TransferenciaBancaria
 Card Tarjeta
 Other Otro
 MobilePayment PagoMovil
