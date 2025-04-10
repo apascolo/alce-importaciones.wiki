@@ -244,10 +244,10 @@ Payment o|--o| Image : contains
 
 Payment {
 id string
-saleId string
+operationId string
 amount number
 date number
-homeBank string
+issuingBank Bank
 receivingBank Bank
 referenceNumber string
 capture Image
@@ -367,7 +367,6 @@ dateOfOperation number
 deliveryDate number
 entityId string
 totalPrice number
-paymentIds string[]
 userId string
 customerAcquisitionId string
 methodOfDelivery MethodOfDelivery
