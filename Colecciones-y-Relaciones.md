@@ -407,7 +407,7 @@ Expense Gasto
 OperationStatus {
 Processing Procesando
 Sent Enviado
-Delivered Recibido
+Delivered Entregado
 Cancelled Cancelado
 }
 
