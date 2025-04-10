@@ -323,7 +323,7 @@ Supplier Proveedor
 
 ## Operations
 
-Los precios de productos en una operación deben ser modificables en el momento de generar la operación.
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Cuando la opercion es una operacion de venta, el `store` del `productCart` seria la tienda del ecommerce de la app, si es una operacion de compra o gasto y es un producto lo que se esta comprando, entonces el `store` seria la tienda del proveedor.
 
 ### Operation type `Sale`
 
@@ -381,12 +381,15 @@ status OperationStatus
 }
 
 ProductCart {
-productId string
+thumb_480 string
+id string
 storeId string
 quantity number
 price number
 name string
 storeName string
+isBuyWholesale boolean
+isOfferPrice boolean
 }
 
 Image {
