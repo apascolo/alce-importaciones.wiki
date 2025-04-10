@@ -232,7 +232,7 @@ email string
 
 ## Payments
 
-Si el método de pago es `transferencia` o `pago móvil` entonces se habilita un campo para `referenceNumber`
+Si el método de pago es `transferencia` o `pago móvil` entonces se habilita un campo para `referenceNumber`. El `userId` y el `userName` el es usuario que registro el pago
 
 ```mermaid
 
@@ -257,6 +257,8 @@ modifiedAt number
 isDeleted boolean
 deleterId string
 deletedAt number
+userId string
+userName string
 }
 
 PaymentMethod {
