@@ -240,7 +240,6 @@ erDiagram
 
 Payment ||--|| Bank : contains
 Payment o|--|| PaymentMethod : containsEnum
-Payment o|--o| Image : contains
 
 Payment {
 id string
@@ -250,7 +249,7 @@ date number
 issuingBank Bank
 receivingBank Bank
 referenceNumber string
-capture Image
+captureUrl string
 paymentMethod PaymentMethod
 notes string
 createdAt number
