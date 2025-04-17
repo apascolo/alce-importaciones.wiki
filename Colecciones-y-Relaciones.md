@@ -346,8 +346,7 @@ Operation {
 products ProductCart[]
 id string
 objectID string
-storeId string
-storeName string
+store IStore
 createdAt number
 modifiedAt number
 isDeleted boolean
@@ -359,9 +358,9 @@ type OperationType
 wayToPay WayToPay
 dateOfOperation number
 deliveryDate number
-entityId string
+entity IEntity
 totalPrice number
-userId string
+user IUser
 acquisitionMethodId string
 methodOfDelivery MethodOfDelivery
 deliveryAddress string
