@@ -343,6 +343,7 @@ Operation o|--|| MethodOfDelivery : containsEnum
 Operation ||--|| OperationStatus : containsEnum
 
 Operation {
+invoiceNumber string
 products ProductCart[]
 id string
 objectID string
