@@ -319,6 +319,8 @@ Los precios de productos en una operación deben ser modificables en el momento 
 
 El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
+El `invoiceNumber` es obligatorio y generador por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
+
 ### Operation type `Sale`
 
 Para este tipo de operación se habilitan los campos de `acquisitionMethodId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `storeId` y `storeName`.
@@ -343,7 +345,7 @@ Operation o|--|| MethodOfDelivery : containsEnum
 Operation ||--|| OperationStatus : containsEnum
 
 Operation {
-invoiceNumber string
+invoiceNumber number
 products ProductCart[]
 id string
 objectID string
