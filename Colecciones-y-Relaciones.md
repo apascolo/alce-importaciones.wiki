@@ -315,15 +315,15 @@ Supplier Proveedor
 
 ## Operations
 
-Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entityId` y un `entityName` que en el caso de operacion de venta seria un cliente y en el caso de la operacion de gasto, seria un proveedor.
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entity` que en el caso de operacion de venta seria un cliente y en el caso de la operacion de gasto, seria un proveedor.
 
 El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
-El `invoiceNumber` es obligatorio y generador por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
+El `invoiceNumber` es obligatorio y generado por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
 
 ### Operation type `Sale`
 
-Para este tipo de operación se habilitan los campos de `acquisitionMethodId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `storeId` y `storeName`.
+Para este tipo de operación se habilitan los campos de `acquisitionMethodId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `store`
 
 Si el método de entrega de la venta es `delivery` entonces se habilita un campo para `addressDelivery` y otro para `deliveryPrice`. Si es `envío nacional` se habilita un campo para el `guideNumber` y otro para `shippingCaptureUrl`
 
