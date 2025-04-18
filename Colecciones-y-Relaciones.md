@@ -321,6 +321,8 @@ El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
 El `invoiceNumber` es obligatorio y generado por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
 
+Las operaciones de venta no tendran el campo `description`, este campo es solo para las operaciones de tipo gasto para indicar en que se gasto el dinero a menos que la operacion de gasto incluya productos, quiere decir que el gasto de hizo a un proveedor de productos
+
 ### Operation type `Sale`
 
 Para este tipo de operación se habilitan los campos de `acquisitionMethodId`, `deliveryAddress`, `guideNumber`, `shippingCaptureUrl`, `deliveryPrice`, `store`
