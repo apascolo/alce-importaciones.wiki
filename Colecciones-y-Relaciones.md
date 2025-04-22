@@ -232,7 +232,7 @@ email string
 
 ## Payments
 
-Si el método de pago es `transferencia` o `pago móvil` entonces se habilita un campo para `referenceNumber`. El `userId` y el `userName` el es usuario que registro el pago
+Si el método de pago es `transferencia` o `pago móvil` entonces se habilita un campo para `referenceNumber`. El `customer` puede ser `null` y representa al cliente que realizo el pago, y el `seller` puede ser null y representa al usuario vendedor que registro el pago. Nunca puede haber un pago sin customer y sin seller, debe existir al menos uno de los dos valores
 
 ```mermaid
 
@@ -257,8 +257,8 @@ modifiedAt number
 isDeleted boolean
 deleterId string
 deletedAt number
-userId string
-userName string
+customer IEntity
+seller IUSer
 }
 
 PaymentMethod {
