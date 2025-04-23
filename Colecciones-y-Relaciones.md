@@ -317,6 +317,8 @@ Supplier Proveedor
 
 Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entity` que en el caso de operacion de venta seria un cliente y en el caso de la operacion de gasto, seria un proveedor.
 
+Una operacion de tipo venta se marca como pagada automaticamente por el servidor cuando se registran pagos que alcancen el monto total de la venta.
+
 El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
 El `invoiceNumber` es obligatorio y generado por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
