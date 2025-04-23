@@ -319,6 +319,8 @@ Los precios de productos en una operación deben ser modificables en el momento 
 
 Una operacion de tipo venta se marca como pagada automaticamente por el servidor cuando se registran pagos que alcancen el monto total de la venta.
 
+El producto en una operacion, el precio es por producto, si se quiere saber cuanto es el total de cada producto en la operacion, se multiplica el `price` del producto por el `quantity`
+
 El `userId` y el `userName` son los datos del usuario que genera la operacion.
 
 El `invoiceNumber` es obligatorio y generado por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
