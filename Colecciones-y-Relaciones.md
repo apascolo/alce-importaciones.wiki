@@ -275,7 +275,7 @@ MobilePayment PagoMovil
 
 ## Entities
 
-Si `Entity` es de tipo `Customer` entonces puede realizar una compra a ALCE Importaciones, que aquí se registra como `Sale`.
+Tanto `customers` como `suppliers` pueden comprar en la aplicacion, al crear un `entity` se debe crear un usuario en firebase authentication
 
 ```mermaid
 
