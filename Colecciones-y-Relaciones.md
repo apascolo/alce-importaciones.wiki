@@ -187,10 +187,14 @@ objectID string
 createdAt number
 modifiedAt number
 roleId string
-phone string
+phone stringNull
 isDisabled boolean
 sales number
-notes string
+notes stringNull
+businessName stringNull
+identificationDocument string
+address stringNull
+acquisitionMethodId stringNull
 }
 
 ```
@@ -257,8 +261,8 @@ modifiedAt number
 isDeleted boolean
 deleterId string
 deletedAt number
-customer IEntity
-seller IUSer
+customer IUser
+seller IUser
 }
 
 PaymentMethod {
@@ -273,55 +277,15 @@ MobilePayment PagoMovil
 
 ```
 
-## Entities
-
-Tanto `customers` como `suppliers` pueden comprar en la aplicacion, al crear un `entity` se debe crear un usuario en firebase authentication
-
-```mermaid
-
-erDiagram
-
-Entity ||--|| EntityType : containsEnum
-Entity ||--o{ Sale : places
-Sale ||--|{ ProductCart : contains
-Sale ||--|{ Payment : contains
-
-Entity{
-name string
-lastName string
-businessName string
-identificationDocument string
-id string
-objectID string
-isDeleted boolean
-deletedAt number
-deleterId string
-notes string
-phone string
-email string
-address string
-createdAt number
-modifiedAt number
-type EntityType
-acquisitionMethodId string
-}
-
-EntityType {
-Customer Cliente
-Supplier Proveedor
-}
-
-```
-
 ## Operations
 
-Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones solo pueden tener un `entity` que en el caso de operacion de venta seria un cliente y en el caso de la operacion de gasto, seria un proveedor.
+Los precios de productos en una operación deben ser modificables en el momento de generar la operación. Las operaciones tanto de venta deben estar asociadas a una sola tienda, ya que se factura la operacion por tienda. Las operaciones estaran asociadas con un `IUser` que hara referencia a un `proveedor` o a un `cliente`.
 
 Una operacion de tipo venta se marca como pagada automaticamente por el servidor cuando se registran pagos que alcancen el monto total de la venta.
 
 El producto en una operacion, el precio es por producto, si se quiere saber cuanto es el total de cada producto en la operacion, se multiplica el `price` del producto por el `quantity`
 
-El `userId` y el `userName` son los datos del usuario que genera la operacion.
+El `user` es el usuario que genera la operacion.
 
 El `invoiceNumber` es obligatorio y generado por el backend de forma consecutiva en las operaciones de venta, pero en las operaciones de compra es asignado por el usuario y puede ser null
 
@@ -367,7 +331,7 @@ type OperationType
 wayToPay WayToPay
 dateOfOperation number
 deliveryDate number
-entity IEntity
+entity IUser
 totalPrice number
 user IUser
 acquisitionMethodId string
@@ -398,6 +362,7 @@ Expense Gasto
 }
 
 OperationStatus {
+UnPayed PorPagar
 Processing Procesando
 Sent Enviado
 Delivered Entregado
