@@ -195,6 +195,9 @@ businessName stringNull
 identificationDocument string
 address stringNull
 acquisitionMethodId stringNull
+isCustomer boolean
+isSupplier boolean
+password stringOnlyCreate
 }
 
 ```
